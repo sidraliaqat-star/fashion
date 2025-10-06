@@ -1,26 +1,53 @@
-@import "tailwindcss";
+ @reference "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Tailwind reset styles */
+@import "tailwindcss/preflight";
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Tailwind utilities (all classes) */
+@import "tailwindcss/utilities";
+
+/* Apne custom styles yahan likhen */
+
+/* Base styles (default body setup) */
+@layer base {
+  body {
+    @apply bg-white text-gray-900 font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Headings ko thoda stylish banane ke liye */
+@layer base {
+  h1 {
+    body {
+  background-color: white;
+  color: #111827; /* Tailwind gray-900 */
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+  }
+  h2 {
+    @apply text-2xl font-semibold text-gray-700;
+  }
+  h3 {
+    @apply text-xl font-medium text-gray-600;
+  }
+}
+
+/* Buttons ka design */
+@layer components {
+  .btn-primary {
+    @apply bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition;
+  }
+
+  .btn-secondary {
+    @apply border border-black text-black px-6 py-2 rounded-full hover:bg-black hover:text-white transition;
+  }
+}
+
+/* Fashion website ke liye ek container class */
+@layer utilities {
+  .container {
+    @apply max-w-7xl mx-auto px-4;
+  }
 }
